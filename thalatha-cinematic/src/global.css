@@ -1,0 +1,138 @@
+:root {
+  --ease-cinematic: cubic-bezier(0.4, 0, 0.2, 1);
+  --brand-red: #f04444;
+  --brand-blue: #2f6bff;
+  --brand-charcoal: #0d0f14;
+  --brand-cream: #f6f1e9;
+  --brand-gold: #f0be67;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  background: var(--brand-charcoal);
+  color: #fff;
+  font-family: Inter, 'Segoe UI', sans-serif;
+  scroll-behavior: auto;
+}
+
+body {
+  filter: contrast(1.04) saturate(1.08);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.03;
+  mix-blend-mode: multiply;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 120, 80, 0.2), transparent 36%),
+    radial-gradient(circle at 80% 30%, rgba(90, 140, 255, 0.22), transparent 30%),
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.5), transparent 70%);
+  animation: grainShift 1.4s steps(3) infinite;
+}
+
+.section-shell {
+  position: relative;
+  overflow: hidden;
+  min-height: 100svh;
+  padding: 6rem 1.25rem;
+}
+
+.section-panel {
+  width: min(1200px, 100%);
+  margin-inline: auto;
+}
+
+.cinematic-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.08) saturate(1.18) brightness(0.92) sepia(0.08) hue-rotate(-6deg);
+}
+
+.cinematic-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.07) saturate(1.14) brightness(0.94) sepia(0.12) hue-rotate(-8deg);
+}
+
+.aperture-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  background: radial-gradient(circle at center, transparent 0%, transparent 30%, #000 31%);
+  clip-path: circle(75% at 50% 50%);
+  opacity: 0;
+}
+
+.film-burn {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 15% 40%, rgba(255, 186, 108, 0.4), transparent 55%);
+  mix-blend-mode: screen;
+}
+
+.letterbox-hero::before,
+.letterbox-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: #000;
+  z-index: 8;
+}
+
+.letterbox-hero::before {
+  top: 0;
+}
+
+.letterbox-hero::after {
+  bottom: 0;
+}
+
+@media (max-width: 1024px) {
+  .letterbox-hero::before,
+  .letterbox-hero::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes grainShift {
+  0% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(-1%, -1%);
+  }
+  66% {
+    transform: translate(1%, 1%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
